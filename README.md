@@ -1,5 +1,5 @@
 <h1 align="center">
-nacreOs
+nacreOS
 </h1>
 <p align="center">
 A small x86 hobby operating system built from the ground up.
