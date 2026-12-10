@@ -30,33 +30,36 @@ fi
 
 for arg in "$@"; do
   case "$arg" in
-    clean|build|run)
-      actions=("$arg")
-      ;;
-    [cbr]*)
-      actions=()
-      for ((i = 0; i < ${#arg}; i++)); do
-        action="${arg:i:1}"
-        case "$action" in
-          c) actions+=(clean) ;;
-          b) actions+=(build) ;;
-          r) actions+=(run) ;;
-          *) echo "Unknown action: $action" >&2; usage >&2; exit 2 ;;
-        esac
-      done
-      ;;
-    *)
-      echo "Unknown action: $arg" >&2
-      usage >&2
-      exit 2
-      ;;
+  clean | build | run)
+    actions=("$arg")
+    ;;
+  [cbr]*)
+    actions=()
+    for ((i = 0; i < ${#arg}; i++)); do
+      action="${arg:i:1}"
+      case "$action" in
+      c) actions+=(clean) ;;
+      b) actions+=(build) ;;
+      r) actions+=(run) ;;
+      *)
+        echo "Unknown action: $action" >&2
+        usage >&2; exit 2
+        ;;
+      esac
+    done
+    ;;
+  *)
+    echo "Unknown action: $arg" >&2
+    usage >&2
+    exit 2
+    ;;
   esac
 
   for action in "${actions[@]}"; do
     case "$action" in
-      clean) make clean ;;
-      build) make build ;;
-      run) make run ;;
+    clean) make clean ;;
+    build) make build ;;
+    run) make run ;;
     esac
   done
 done
