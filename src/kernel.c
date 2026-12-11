@@ -30,8 +30,7 @@ void kernel_main() {
                                 PAGING_ACCESS_FROM_ALL);
   if (!kernel_chunk) {
     terminal_error_message("Failed to create paging structures.");
-    for (;;)
-      __asm__ volatile("cli; hlt");
+    exception_halt();
   }
   paging_switch(paging_4gb_chunk_get_directory(kernel_chunk));
   enable_paging();
