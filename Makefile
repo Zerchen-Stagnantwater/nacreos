@@ -45,7 +45,7 @@ FLAGS = -g -ffreestanding -falign-jumps -falign-functions -falign-labels -falign
 	nasm -f elf -g ./src/memory/paging/paging.asm -o ./build/memory/paging/paging.asm.o
 ./build/disk/disk.o: ./src/disk/disk.c
 	mkdir -p ./build/disk
-	i686-elf-gcc $(INCLUDES) -I./src/disk $(FLAGS) -std=gnu99 -c ./src/disk.c -o ./build/disk/disk.o
+	i686-elf-gcc $(INCLUDES) -I./src/disk $(FLAGS) -std=gnu99 -c ./src/disk/disk.c -o ./build/disk/disk.o
 
 clean:
 	rm -f ./bin/boot.bin ./bin/kernel.bin ./bin/os.bin \
