@@ -1,0 +1,44 @@
+name: Publish docs to GitHub Wiki
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'docs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Push docs to the wiki
+        env:
+          WIKI_TOKEN: ${{ secrets.WIKI_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$WIKI_TOKEN" ]; then
+            echo "WIKI_TOKEN secret is required to push to the wiki repository." >&2
+            exit 1
+          fi
+
+          wiki_dir="$RUNNER_TEMP/nacreos-wiki"
+          wiki_url="https://x-access-token:${WIKI_TOKEN}@github.com/${GITHUB_REPOSITORY}.wiki.git"
+          git clone "$wiki_url" "$wiki_dir"
+          rsync -a --delete --exclude='.git/' docs/ "$wiki_dir/"
+
+          git -C "$wiki_dir" config user.name "github-actions[bot]"
+          git -C "$wiki_dir" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$wiki_dir" add --all
+          if git -C "$wiki_dir" diff --cached --quiet; then
+            echo "Wiki is already up to date."
+          else
+            git -C "$wiki_dir" commit -m "docs: sync from ${GITHUB_SHA}"
+            git -C "$wiki_dir" push origin HEAD:master
+          fi
