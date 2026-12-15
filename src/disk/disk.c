@@ -22,7 +22,7 @@ int disk_read_sector(int lba, int total, void *buf) {
       c = insb(0x1F7);
     }
 
-    for (int i = 0; i < 256; i++) {
+    for (int i = 0; i < NACREOS_SECTOR_SIZE / sizeof(*ptr); i++) {
       *ptr = insw(0x1F0);
       ptr++;
     }
