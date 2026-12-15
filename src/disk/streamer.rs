@@ -7,7 +7,6 @@ struct DiskStream {
     position: u32,
     disk: *mut c_void,
     sector_buffer: *mut u8,
-    sector_size: u32,
 }
 
 unsafe extern "C" {
@@ -47,7 +46,6 @@ pub unsafe extern "C" fn create_disk_stream(id: i32) -> *mut c_void {
             position: 0,
             disk,
             sector_buffer,
-            sector_size,
         });
     }
     stream.cast::<c_void>()
@@ -78,14 +76,14 @@ pub unsafe extern "C" fn read_disk_stream(
 
     while remaining > 0 {
         let stream = stream.cast::<DiskStream>();
-        let (disk, position, sector_buffer, sector_size) = unsafe {
+        let (disk, position, sector_buffer) = unsafe {
             (
                 (*stream).disk,
                 (*stream).position,
                 (*stream).sector_buffer,
-                (*stream).sector_size,
             )
         };
+        let sector_size = unsafe { NACREOS_SECTOR_SIZE_RS };
         if disk.is_null() {
             return unsafe { -EINVARG_RS };
         }
