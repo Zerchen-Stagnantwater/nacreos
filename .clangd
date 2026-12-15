@@ -1,6 +1,7 @@
 CompileFlags:
   Add:
     - -I./src
+    - -I./src/io
     - -I./src/idt
     - -I./src/disk
     - -I./src/memory
