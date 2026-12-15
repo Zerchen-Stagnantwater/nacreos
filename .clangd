@@ -1,0 +1,8 @@
+CompileFlags:
+  Add:
+    - -I./src
+    - -I./src/idt
+    - -I./src/disk
+    - -I./src/memory
+    - -I./src/memory/heap
+    - -I./src/memory/paging
