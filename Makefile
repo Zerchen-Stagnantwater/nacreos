@@ -1,4 +1,6 @@
-FILES = ./build/kernel.asm.o ./build/kernel.o ./build/terminal/terminal.o ./build/idt/idt.asm.o ./build/idt/idt.o ./build/memory/memory.o ./build/io/io.asm.o ./build/memory/heap/heap.o ./build/memory/heap/kheap.o ./build/memory/paging/paging.o ./build/memory/paging/paging.asm.o ./build/disk/disk.o
+RUSTC ?= rustc
+RUST_TARGET ?= i686-unknown-linux-gnu
+FILES = ./build/kernel.asm.o ./build/kernel.o ./build/string/string.o ./build/terminal/terminal.o ./build/idt/idt.asm.o ./build/idt/idt.o ./build/memory/memory.o ./build/io/io.asm.o ./build/memory/heap/heap.o ./build/memory/heap/kheap.o ./build/memory/paging/paging.o ./build/memory/paging/paging.asm.o ./build/disk/disk.o
 INCLUDES = -I./src
 FLAGS = -g -ffreestanding -falign-jumps -falign-functions -falign-labels -falign-loops -fstrength-reduce -fomit-frame-pointer -finline-functions -Wno-unused-functions -fno-builtin -Werror -Wno-unused-label -Wno-cpp -Wno-unused-parameter -nostdlib -nostartfiles -nodefaultlibs -Wall -O0 -Iinc
 .PHONY: build clean run
@@ -16,9 +18,15 @@ FLAGS = -g -ffreestanding -falign-jumps -falign-functions -falign-labels -falign
 ./build/kernel.o: ./src/kernel.c ./src/kernel.h ./src/terminal/terminal.h ./src/memory/paging/paging.h
 	mkdir -p ./build
 	i686-elf-gcc $(INCLUDES) $(FLAGS) -c ./src/kernel.c -o ./build/kernel.o
-./build/terminal/terminal.o: ./src/terminal/terminal.c ./src/terminal/terminal.h
+./build/terminal/terminal.o: ./src/terminal/terminal.c ./src/terminal/terminal.h ./src/string/string.h
 	mkdir -p ./build/terminal
 	i686-elf-gcc $(INCLUDES) $(FLAGS) -c ./src/terminal/terminal.c -o ./build/terminal/terminal.o
+./build/string/string.o: ./src/string/string.rs
+	mkdir -p ./build/string
+	$(RUSTC) --edition=2024 --crate-type lib --emit=obj --target $(RUST_TARGET) \
+		-C panic=abort -C overflow-checks=off -C opt-level=0 \
+		-C relocation-model=static -C no-redzone=yes \
+		-o ./build/string/string.o ./src/string/string.rs
 ./build/idt/idt.asm.o: ./src/idt/idt.asm
 	mkdir -p ./bin ./build/idt
 	nasm -f elf -g ./src/idt/idt.asm -o ./build/idt/idt.asm.o
@@ -49,7 +57,7 @@ FLAGS = -g -ffreestanding -falign-jumps -falign-functions -falign-labels -falign
 
 clean:
 	rm -f ./bin/boot.bin ./bin/kernel.bin ./bin/os.bin \
-		./build/kernel.asm.o ./build/kernel.o ./build/terminal/terminal.o ./build/kernelfull.o \
+		./build/kernel.asm.o ./build/kernel.o ./build/terminal/terminal.o ./build/string/string.o ./build/kernelfull.o \
 		./build/idt/idt.asm.o ./build/idt/idt.o ./build/io/io.asm.o \
 		./build/memory/memory.o \
 		./build/memory/heap/heap.o ./build/memory/heap/kheap.o \

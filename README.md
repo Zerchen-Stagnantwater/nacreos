@@ -18,10 +18,11 @@ interrupt handling, a kernel heap, and paging. Future plans include a filesystem
 - [x] Basic ATA PIO disk reads are exposed through a disk abstraction for the primary master drive.
 - [x] Basic heap implementation using one byte per entry. Each entry stores its state, if it is first and if it has following blocks.
 - [x] Paging setup builds an identity map of the 4 GiB address space with 4 KiB pages, loads the page directory into CR3, and enables paging in CR0.
+- [x] Freestanding Rust string helpers provide byte length and bounded/unbounded comparisons; terminal output uses the Rust length helper.
 
 ## Build and run
 
-Requires the `i686-elf` toolchain in `../cross/bin`, NASM, and QEMU.
+Requires the `i686-elf` toolchain in `../cross/bin`, NASM, QEMU, and Rust with the `i686-unknown-linux-gnu` target installed (`rustup target add i686-unknown-linux-gnu`).
 
 ```sh
 ./build.sh cb   # clean, then build

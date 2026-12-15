@@ -1,17 +1,11 @@
 #include "terminal.h"
+#include "string/string.h"
 #include <stddef.h>
 #include <stdint.h>
 
 static uint16_t *video_mem;
 static uint16_t terminal_row;
 static uint16_t terminal_col;
-
-static size_t strlen(const char *str) {
-  size_t len = 0;
-  while (str[len] != '\0')
-    len++;
-  return len;
-}
 
 static uint16_t terminal_make_char(char c, char color) {
   return (color << 8) | c;
