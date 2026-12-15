@@ -1,6 +1,6 @@
 RUSTC ?= rustc
 RUST_TARGET ?= i686-unknown-linux-gnu
-FILES = ./build/kernel.asm.o ./build/kernel.o ./build/string/string.o ./build/terminal/terminal.o ./build/idt/idt.asm.o ./build/idt/idt.o ./build/memory/memory.o ./build/io/io.asm.o ./build/memory/heap/heap.o ./build/memory/heap/kheap.o ./build/memory/paging/paging.o ./build/memory/paging/paging.asm.o ./build/disk/disk.o
+FILES = ./build/kernel.asm.o ./build/kernel.o ./build/config.o ./build/status.o ./build/string/string.o ./build/terminal/terminal.o ./build/idt/idt.asm.o ./build/idt/idt.o ./build/memory/memory.o ./build/io/io.asm.o ./build/memory/heap/heap.o ./build/memory/heap/kheap.o ./build/memory/paging/paging.o ./build/memory/paging/paging.asm.o ./build/disk/disk.o
 INCLUDES = -I./src
 FLAGS = -g -ffreestanding -falign-jumps -falign-functions -falign-labels -falign-loops -fstrength-reduce -fomit-frame-pointer -finline-functions -Wno-unused-functions -fno-builtin -Werror -Wno-unused-label -Wno-cpp -Wno-unused-parameter -nostdlib -nostartfiles -nodefaultlibs -Wall -O0 -Iinc
 .PHONY: build clean run
@@ -18,6 +18,12 @@ FLAGS = -g -ffreestanding -falign-jumps -falign-functions -falign-labels -falign
 ./build/kernel.o: ./src/kernel.c ./src/kernel.h ./src/terminal/terminal.h ./src/memory/paging/paging.h
 	mkdir -p ./build
 	i686-elf-gcc $(INCLUDES) $(FLAGS) -c ./src/kernel.c -o ./build/kernel.o
+./build/config.o: ./src/config.c ./src/config.h
+	mkdir -p ./build
+	i686-elf-gcc $(INCLUDES) $(FLAGS) -c ./src/config.c -o ./build/config.o
+./build/status.o: ./src/status.c ./src/status.h
+	mkdir -p ./build
+	i686-elf-gcc $(INCLUDES) $(FLAGS) -c ./src/status.c -o ./build/status.o
 ./build/terminal/terminal.o: ./src/terminal/terminal.c ./src/terminal/terminal.h ./src/string/string.h
 	mkdir -p ./build/terminal
 	i686-elf-gcc $(INCLUDES) $(FLAGS) -c ./src/terminal/terminal.c -o ./build/terminal/terminal.o
@@ -42,7 +48,7 @@ FLAGS = -g -ffreestanding -falign-jumps -falign-functions -falign-labels -falign
 ./build/memory/heap/heap.o: ./src/memory/heap/heap.c ./src/memory/heap/heap.h
 	mkdir -p ./build/memory/heap
 	i686-elf-gcc $(INCLUDES) -I./src/memory/heap $(FLAGS) -c ./src/memory/heap/heap.c -o ./build/memory/heap/heap.o
-./build/memory/heap/kheap.o: ./src/memory/heap/kheap.c ./src/memory/heap/kheap.h ./src/terminal/terminal.h
+./build/memory/heap/kheap.o: ./src/memory/heap/kheap.c ./src/memory/heap/kheap.h ./src/config.h ./src/terminal/terminal.h
 	mkdir -p ./build/memory/heap
 	i686-elf-gcc $(INCLUDES) -I./src/memory/heap $(FLAGS) -c ./src/memory/heap/kheap.c -o ./build/memory/heap/kheap.o
 ./build/memory/paging/paging.o: ./src/memory/paging/paging.c ./src/memory/paging/paging.h ./src/memory/heap/kheap.h
@@ -57,7 +63,7 @@ FLAGS = -g -ffreestanding -falign-jumps -falign-functions -falign-labels -falign
 
 clean:
 	rm -f ./bin/boot.bin ./bin/kernel.bin ./bin/os.bin \
-		./build/kernel.asm.o ./build/kernel.o ./build/terminal/terminal.o ./build/string/string.o ./build/kernelfull.o \
+		./build/kernel.asm.o ./build/kernel.o ./build/config.o ./build/status.o ./build/terminal/terminal.o ./build/string/string.o ./build/kernelfull.o \
 		./build/idt/idt.asm.o ./build/idt/idt.o ./build/io/io.asm.o \
 		./build/memory/memory.o \
 		./build/memory/heap/heap.o ./build/memory/heap/kheap.o \

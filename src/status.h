@@ -6,4 +6,11 @@
 #define EINVARG 2
 #define ENOMEM 3
 
+/// Constant exporting for rust ///
+#include <stdint.h>
+extern const int32_t OK_RS;
+extern const int32_t EIO_RS;
+extern const int32_t EINVARG_RS;
+extern const int32_t ENOMEM_RS;
+
 #endif
