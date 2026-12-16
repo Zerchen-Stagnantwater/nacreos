@@ -82,8 +82,8 @@ load32:
     cld
 
     mov eax, 1
-    ; Read enough sectors for the growing kernel image.
-    mov ecx, 128
+    ; The build passes the kernel image's rounded-up sector count.
+    mov ecx, KERNEL_SECTORS
     mov edi, 0x0100000
     call ata_lba_read
     jmp CODE_SEG:0x0100000
