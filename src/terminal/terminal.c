@@ -54,6 +54,13 @@ void terminal_status_message(const char *str) {
 }
 
 void terminal_error_message(const char *str) {
-  terminal_print("nacreOS:", 4);
+  terminal_print("nacreOS: ", 4);
   terminal_println(str, 15);
+}
+
+void terminal_test_result(const char *name, int passed) {
+  terminal_print("[", 15);
+  terminal_print(passed ? "PASS" : "FAIL", passed ? 10 : 4);
+  terminal_print("] ", 15);
+  terminal_println(name, 15);
 }

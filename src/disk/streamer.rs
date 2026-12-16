@@ -9,9 +9,10 @@ struct DiskStream {
     sector_buffer: *mut u8,
 }
 
+// get c stuff
 unsafe extern "C" {
-    static NACREOS_SECTOR_SIZE_RS: u32;
     static EINVARG_RS: i32;
+    static NACREOS_SECTOR_SIZE_RS: u32;
     fn disk_get(index: i32) -> *mut c_void;
     fn disk_read_block(disk: *mut c_void, lba: u32, total: i32, buf: *mut c_void) -> i32;
     fn kzalloc(size: usize) -> *mut c_void;
@@ -76,13 +77,8 @@ pub unsafe extern "C" fn read_disk_stream(
 
     while remaining > 0 {
         let stream = stream.cast::<DiskStream>();
-        let (disk, position, sector_buffer) = unsafe {
-            (
-                (*stream).disk,
-                (*stream).position,
-                (*stream).sector_buffer,
-            )
-        };
+        let (disk, position, sector_buffer) =
+            unsafe { ((*stream).disk, (*stream).position, (*stream).sector_buffer) };
         let sector_size = unsafe { NACREOS_SECTOR_SIZE_RS };
         if disk.is_null() {
             return unsafe { -EINVARG_RS };

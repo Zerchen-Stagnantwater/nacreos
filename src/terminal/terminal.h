@@ -9,5 +9,6 @@ void terminal_print(const char *str, char color);
 void terminal_println(const char *str, char color);
 void terminal_status_message(const char *str);
 void terminal_error_message(const char *str);
+void terminal_test_result(const char *name, int passed);
 
 #endif

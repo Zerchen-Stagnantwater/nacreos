@@ -4,6 +4,7 @@
 #include "memory/heap/kheap.h"
 #include "memory/paging/paging.h"
 #include "terminal/terminal.h"
+#include "tests/test.h"
 
 static struct paging_4gb_chunk *kernel_chunk = 0;
 
@@ -39,4 +40,6 @@ void kernel_main() {
   // start listening for interrupts
   enable_interrupts();
   terminal_status_message("Enabled interrupts.");
+
+  test_all();
 }
