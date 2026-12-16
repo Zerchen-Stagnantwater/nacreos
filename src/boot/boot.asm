@@ -82,7 +82,8 @@ load32:
     cld
 
     mov eax, 1
-    mov ecx, 100
+    ; Read enough sectors for the growing kernel image.
+    mov ecx, 128
     mov edi, 0x0100000
     call ata_lba_read
     jmp CODE_SEG:0x0100000
