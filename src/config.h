@@ -15,6 +15,7 @@
 
 /// Disk Stuff ///
 #define NACREOS_SECTOR_SIZE 512
+#define NACREOS_MAX_PATH 256
 
 /// Constant exporting for rust ///
 #include <stdint.h>

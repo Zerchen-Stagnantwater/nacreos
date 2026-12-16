@@ -5,6 +5,7 @@
 #define EIO 1
 #define EINVARG 2
 #define ENOMEM 3
+#define EBADPATH 4
 
 /// Constant exporting for rust ///
 #include <stdint.h>
@@ -12,5 +13,6 @@ extern const int32_t OK_RS;
 extern const int32_t EIO_RS;
 extern const int32_t EINVARG_RS;
 extern const int32_t ENOMEM_RS;
+extern const int32_t EBADPATH_RS;
 
 #endif
