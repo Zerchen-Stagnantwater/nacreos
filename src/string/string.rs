@@ -1,10 +1,29 @@
 #![no_std]
 
+use core::ffi::{c_char, c_int};
+
+// get c stuff
+unsafe extern "C" {
+    static EINVARG_RS: i32;
+}
+
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn strlen(str: *const i8) -> usize {
     let mut len = 0;
     while unsafe { *str.add(len) } != 0 {
         len += 1;
+    }
+    len
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn strnlen(str: *const i8, max: usize) -> usize {
+    let mut len = 0;
+    while unsafe { *str.add(len) } != 0 {
+        len += 1;
+        if len >= max {
+            return len;
+        }
     }
     len
 }
@@ -38,4 +57,20 @@ pub unsafe extern "C" fn strncmp(left: *const i8, right: *const i8, count: usize
         index += 1;
     }
     0
+}
+
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn isdigit(ch: c_char) -> bool {
+    (ch as u8).is_ascii_digit()
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn todigit(c: c_char) -> c_int {
+    unsafe {
+        if isdigit(c) {
+            (c as u8 - b'0') as c_int
+        } else {
+            -EINVARG_RS
+        }
+    }
 }
