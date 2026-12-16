@@ -19,8 +19,12 @@ interrupt handling, a kernel heap, and paging. Future plans include a filesystem
 - [x] Basic heap implementation using one byte per entry. Each entry stores its state, if it is first and if it has following blocks.
 - [x] Paging setup builds an identity map of the 4 GiB address space with 4 KiB pages, loads the page directory into CR3, and enables paging in CR0.
 - [x] Freestanding Rust string helpers provide byte length and bounded/unbounded comparisons; terminal output uses the Rust length helper.
+- [x] Bounded drive-path parsing builds and frees linked path components.
+- [x] VGA test reporting runs per-module checks for strings, memory, path parsing, heaps, disks, paging, status values, and terminal output.
 
 ## Build and run
+
+The kernel runs module tests at startup. Disk tests read the boot sector and check its `0x55, 0xaa` signature. Results are printed to VGA; see [Subsystems](docs/Subsystems.md) for details.
 
 Requires the `i686-elf` toolchain in `../cross/bin`, NASM, QEMU, and Rust with the `i686-unknown-linux-gnu` target installed (`rustup target add i686-unknown-linux-gnu`).
 
