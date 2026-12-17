@@ -95,4 +95,4 @@ build: ./bin/boot.bin ./bin/kernel.bin
 		truncate -s $$((($$image_bytes + 511) / 512 * 512)) ./bin/os.bin
 
 run: build
-	qemu-system-x86_64 -hda ./bin/os.bin
+	qemu-system-x86_64 -drive file=./bin/os.bin,format=raw
