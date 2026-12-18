@@ -24,8 +24,6 @@ interrupt handling, a kernel heap, and paging. Future plans include a filesystem
 
 ## Build and run
 
-The kernel runs module tests at startup. Disk tests read the boot sector and check its `0x55, 0xaa` signature. Results are printed to VGA; see [Subsystems](docs/Subsystems.md) for details.
-
 Requires the `i686-elf` toolchain in `../cross/bin`, NASM, QEMU, and Rust with the `i686-unknown-linux-gnu` target installed (`rustup target add i686-unknown-linux-gnu`).
 
 ```sh
